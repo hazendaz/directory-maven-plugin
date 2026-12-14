@@ -45,6 +45,12 @@ public class HighestBasedirGoalTest {
     File tempDir;
 
     /**
+     * Instantiates a new highest basedir goal test.
+     */
+    public HighestBasedirGoalTest() {
+    }
+
+    /**
      * {@link HighestBasedirGoal#getContextKey()} must return the well-known constant.
      */
     @Test

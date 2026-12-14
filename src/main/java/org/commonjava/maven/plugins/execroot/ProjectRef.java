@@ -30,6 +30,12 @@ public class ProjectRef {
     private String artifactId;
 
     /**
+     * Instantiates a new project ref.
+     */
+    public ProjectRef() {
+    }
+
+    /**
      * Gets the group id.
      *
      * @return the group id

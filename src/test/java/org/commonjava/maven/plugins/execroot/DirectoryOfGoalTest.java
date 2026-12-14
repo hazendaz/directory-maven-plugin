@@ -39,6 +39,12 @@ public class DirectoryOfGoalTest {
     File tempDir;
 
     /**
+     * Instantiates a new directory of goal test.
+     */
+    public DirectoryOfGoalTest() {
+    }
+
+    /**
      * {@link DirectoryOfGoal#getContextKey()} must include the project coordinates.
      *
      * @throws Exception

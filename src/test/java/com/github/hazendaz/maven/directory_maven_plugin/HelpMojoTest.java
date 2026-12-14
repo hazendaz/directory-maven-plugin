@@ -37,8 +37,17 @@ import org.xml.sax.InputSource;
 public class HelpMojoTest {
 
     /**
+     * Instantiates a new help mojo test.
+     */
+    public HelpMojoTest() {
+    }
+
+    /**
      * execute() should parse plugin-help and run successfully even when lineLength/indentSize are non-positive,
      * covering default-value fallback branches.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void executeUsesDefaultLineLengthAndIndentWhenNonPositive() throws Exception {
@@ -55,6 +64,9 @@ public class HelpMojoTest {
 
     /**
      * execute() should render detailed help for a selected goal without failure.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void executeWithDetailAndGoalFilterRunsSuccessfully() throws Exception {
@@ -70,6 +82,9 @@ public class HelpMojoTest {
 
     /**
      * execute() should handle an unknown goal by producing no goal details but still completing.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void executeWithUnknownGoalRunsSuccessfully() throws Exception {
@@ -85,6 +100,9 @@ public class HelpMojoTest {
 
     /**
      * getSingleChild() should throw when the element is missing.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void getSingleChildThrowsWhenElementMissing() throws Exception {
@@ -98,6 +116,9 @@ public class HelpMojoTest {
 
     /**
      * getSingleChild() should throw when multiple elements exist.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void getSingleChildThrowsWhenMultipleElementsExist() throws Exception {
@@ -111,6 +132,9 @@ public class HelpMojoTest {
 
     /**
      * findSingleChild() should return null when no matching element exists.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void findSingleChildReturnsNullWhenElementMissing() throws Exception {
@@ -124,6 +148,9 @@ public class HelpMojoTest {
 
     /**
      * getPropertyFromExpression() should extract simple placeholders and reject other expressions.
+     *
+     * @throws Exception
+     *             the exception
      */
     @Test
     void getPropertyFromExpressionHandlesSupportedAndUnsupportedExpressions() throws Exception {
@@ -141,6 +168,9 @@ public class HelpMojoTest {
 
     /**
      * toLines() should wrap long lines and normalize non-breaking spaces.
+     *
+     * @throws Exception
+     *             the exception
      */
     @SuppressWarnings("unchecked")
     @Test
@@ -154,10 +184,36 @@ public class HelpMojoTest {
                 "Non-breaking spaces should be normalized to regular spaces");
     }
 
+    /**
+     * Parse.
+     *
+     * @param xml
+     *            the xml
+     *
+     * @return the document
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static Document parse(String xml) throws Exception {
         return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
     }
 
+    /**
+     * Invoke static.
+     *
+     * @param methodName
+     *            the method name
+     * @param parameterTypes
+     *            the parameter types
+     * @param args
+     *            the args
+     *
+     * @return the object
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static Object invokeStatic(String methodName, Class<?>[] parameterTypes, Object... args) throws Exception {
         Method method = HelpMojo.class.getDeclaredMethod(methodName, parameterTypes);
         method.setAccessible(true);
@@ -172,12 +228,38 @@ public class HelpMojoTest {
         }
     }
 
+    /**
+     * Set field.
+     *
+     * @param target
+     *            the target
+     * @param name
+     *            the name
+     * @param value
+     *            the value
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static void setField(Object target, String name, Object value) throws Exception {
         Field field = HelpMojo.class.getDeclaredField(name);
         field.setAccessible(true);
         field.set(target, value);
     }
 
+    /**
+     * Get int field.
+     *
+     * @param target
+     *            the target
+     * @param name
+     *            the name
+     *
+     * @return the int
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static int getIntField(Object target, String name) throws Exception {
         Field field = HelpMojo.class.getDeclaredField(name);
         field.setAccessible(true);

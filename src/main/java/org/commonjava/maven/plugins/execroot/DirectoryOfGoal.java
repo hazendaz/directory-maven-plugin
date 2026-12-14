@@ -43,6 +43,12 @@ public class DirectoryOfGoal extends AbstractDirectoryGoal {
     @Parameter(defaultValue = "${reactorProjects}", readonly = true)
     protected List<MavenProject> projects;
 
+    /**
+     * Instantiates a new directory of goal.
+     */
+    public DirectoryOfGoal() {
+    }
+
     @Override
     protected File findDirectory() throws MojoExecutionException {
         File dir = null;

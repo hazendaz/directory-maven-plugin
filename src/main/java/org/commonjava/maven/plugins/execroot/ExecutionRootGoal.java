@@ -30,6 +30,12 @@ public class ExecutionRootGoal extends AbstractDirectoryGoal {
     /** The Constant EXEC_ROOT_CONTEXT_KEY. */
     protected static final String EXEC_ROOT_CONTEXT_KEY = "directories.execRoot";
 
+    /**
+     * Instantiates a new execution root goal.
+     */
+    public ExecutionRootGoal() {
+    }
+
     @Override
     protected File findDirectory() {
         return Path.of(session.getExecutionRootDirectory()).toFile();

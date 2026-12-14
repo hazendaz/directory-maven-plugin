@@ -31,6 +31,12 @@ public class PathComparatorTest {
     private final PathComparator comparator = new PathComparator();
 
     /**
+     * Instantiates a new path comparator test.
+     */
+    public PathComparatorTest() {
+    }
+
+    /**
      * Equal paths compare as zero.
      */
     @Test

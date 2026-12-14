@@ -40,6 +40,12 @@ public class HighestBasedirGoal extends AbstractDirectoryGoal {
      * The Class PathComparator.
      */
     public static final class PathComparator implements Comparator<File> {
+        /**
+         * Instantiates a new path comparator.
+         */
+        public PathComparator() {
+        }
+
         @Override
         public int compare(final File first, final File second) {
             if (System.getProperty("os.name").startsWith("Windows")) {
@@ -55,6 +61,12 @@ public class HighestBasedirGoal extends AbstractDirectoryGoal {
     /** The projects. */
     @Parameter(defaultValue = "${reactorProjects}", readonly = true)
     protected List<MavenProject> projects;
+
+    /**
+     * Instantiates a new highest basedir goal.
+     */
+    public HighestBasedirGoal() {
+    }
 
     @Override
     protected File findDirectory() throws MojoExecutionException {

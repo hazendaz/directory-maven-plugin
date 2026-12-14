@@ -42,6 +42,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 public class ExecutionRootGoalTest {
 
     /**
+     * Instantiates a new execution root goal test.
+     */
+    public ExecutionRootGoalTest() {
+    }
+
+    /**
      * {@link ExecutionRootGoal#getContextKey()} must return the well-known constant.
      */
     @Test

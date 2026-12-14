@@ -30,6 +30,12 @@ public class ProjectRefTest {
     ProjectRef projectRef;
 
     /**
+     * Instantiates a new project ref test.
+     */
+    public ProjectRefTest() {
+    }
+
+    /**
      * Setup.
      */
     @BeforeEach

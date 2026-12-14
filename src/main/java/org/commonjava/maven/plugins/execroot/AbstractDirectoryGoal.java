@@ -63,6 +63,12 @@ public abstract class AbstractDirectoryGoal extends AbstractMojo {
     @Parameter(defaultValue = "false", property = "directory.skip")
     private boolean skip;
 
+    /**
+     * Instantiates a new abstract directory goal.
+     */
+    public AbstractDirectoryGoal() {
+    }
+
     @Override
     public final void execute() throws MojoExecutionException, MojoFailureException {
         // Check if plugin run should be skipped
