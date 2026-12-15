@@ -266,6 +266,12 @@ public class ExecutionRootGoalTest {
         /** The properties. */
         private final Properties properties = new Properties();
 
+        /**
+         * Instantiates a new test maven project.
+         */
+        private TestMavenProject() {
+        }
+
         @Override
         public Properties getProperties() {
             return properties;
