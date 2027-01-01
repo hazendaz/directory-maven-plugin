@@ -1,5 +1,5 @@
 /*
- *    Copyright 2011-2026 the original author or authors.
+ *    Copyright 2011-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -15,7 +15,9 @@
  */
 package org.commonjava.maven.plugins.execroot;
 
+import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
@@ -28,6 +30,7 @@ import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoExtension;
 import org.apache.maven.api.plugin.testing.MojoTest;
 import org.apache.maven.execution.MavenSession;
+import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugin.testing.SilentLog;
 import org.apache.maven.plugin.testing.stubs.MavenProjectStub;
 import org.junit.jupiter.api.Assertions;
@@ -206,16 +209,26 @@ public class ExecutionRootGoalTest {
     }
 
     /**
-     * The mojo can be looked up by goal name via the harness, verifying that the plugin descriptor is correctly
-     * generated and accessible on the test classpath.
+     * Debug output includes the newly set property when the harness executes the goal.
      *
      * @param mojo
      *            the mojo
      */
     @Test
     @InjectMojo(goal = "execution-root", pom = "src/test/resources/unit/execution-root/pom.xml")
-    void mojoCanBeLocatedByGoalNameViaHarness(ExecutionRootGoal mojo) {
-        Assertions.assertNotNull(mojo, "Mojo must be found by the harness");
+    void executeLogsUpdatedProjectProperties(ExecutionRootGoal mojo) throws Exception {
+        Log log = mock(Log.class);
+        when(log.isDebugEnabled()).thenReturn(true);
+        mojo.setLog(log);
+        mojo.setPluginContext(new HashMap<>());
+        mojo.currentProject = new TestMavenProject();
+        mojo.property = "root";
+        mojo.session = mock(MavenSession.class);
+        when(mojo.session.getExecutionRootDirectory()).thenReturn("reactor");
+
+        mojo.execute();
+
+        verify(log).debug(contains("root="));
     }
 
     // -------------------------------------------------------------------------

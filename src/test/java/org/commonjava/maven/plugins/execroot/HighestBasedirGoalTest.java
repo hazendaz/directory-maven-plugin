@@ -1,5 +1,5 @@
 /*
- *    Copyright 2011-2026 the original author or authors.
+ *    Copyright 2011-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -85,6 +85,19 @@ public class HighestBasedirGoalTest {
         File result = mojo.findDirectory();
 
         Assertions.assertEquals(projectDir, result);
+    }
+
+    /**
+     * Missing and duplicate base directories do not introduce extra candidates.
+     */
+    @Test
+    void findDirectoryIgnoresMissingAndDuplicateBasedirs() throws Exception {
+        TestMavenProject missing = new TestMavenProject("com.example", "missing", null);
+        TestMavenProject project = new TestMavenProject("com.example", "project", tempDir);
+        HighestBasedirGoal mojo = createMojo(List.of(project, missing, project),
+                tempDir.toPath().resolve("localrepo").toFile());
+
+        Assertions.assertEquals(tempDir, mojo.findDirectory());
     }
 
     /**

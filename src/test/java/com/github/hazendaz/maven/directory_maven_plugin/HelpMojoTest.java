@@ -1,5 +1,5 @@
 /*
- *    Copyright 2011-2026 the original author or authors.
+ *    Copyright 2011-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -15,6 +15,11 @@
  */
 package com.github.hazendaz.maven.directory_maven_plugin;
 
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import java.io.StringReader;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
@@ -24,10 +29,12 @@ import java.util.List;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugin.testing.SilentLog;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.xml.sax.InputSource;
 
@@ -40,6 +47,25 @@ public class HelpMojoTest {
      * Instantiates a new help mojo test.
      */
     public HelpMojoTest() {
+    }
+
+    /**
+     * An empty goal filter lists all goals, including their required parameters.
+     */
+    @Test
+    void emptyGoalListsDetailedHelp() throws Exception {
+        HelpMojo mojo = new HelpMojo();
+        Log log = mock(Log.class);
+        when(log.isInfoEnabled()).thenReturn(true);
+        mojo.setLog(log);
+        setField(mojo, "detail", true);
+        setField(mojo, "goal", "");
+
+        mojo.execute();
+
+        verify(log).info(contains("directory:execution-root"));
+        verify(log).info(contains("directory:highest-basedir"));
+        verify(log).info(contains("Required: Yes"));
     }
 
     /**
@@ -182,6 +208,32 @@ public class HelpMojoTest {
         Assertions.assertTrue(lines.size() > 1, "Expected wrapped output");
         Assertions.assertFalse(lines.stream().anyMatch(line -> line.contains("\u00A0")),
                 "Non-breaking spaces should be normalized to regular spaces");
+    }
+
+    /**
+     * Detailed help includes migration guidance for deprecated goals and parameters.
+     */
+    @Test
+    void detailedHelpExplainsDeprecatedGoalAndParameter() throws Exception {
+        HelpMojo mojo = new HelpMojo();
+        setField(mojo, "detail", true);
+        setField(mojo, "lineLength", 80);
+        setField(mojo, "indentSize", 2);
+        Element goal = parse("<mojo><goal>old</goal><deprecated>Use new.</deprecated>"
+                + "<description>Find a directory.</description><parameters><parameter>"
+                + "<name>path</name><description/><required>true</required>"
+                + "<deprecated>Use property.</deprecated></parameter></parameters></mojo>").getDocumentElement();
+        Method writeGoal = HelpMojo.class.getDeclaredMethod("writeGoal", StringBuilder.class, String.class,
+                Element.class);
+        writeGoal.setAccessible(true);
+        StringBuilder output = new StringBuilder();
+        writeGoal.invoke(mojo, output, "directory", goal);
+
+        String help = output.toString();
+        Assertions.assertTrue(help.contains("Deprecated. Use new."));
+        Assertions.assertTrue(help.contains("Find a directory."));
+        Assertions.assertTrue(help.contains("Deprecated. Use property."));
+        Assertions.assertTrue(help.contains("Required: Yes"));
     }
 
     /**
